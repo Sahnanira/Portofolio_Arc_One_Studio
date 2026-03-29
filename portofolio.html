@@ -1,23 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portofolio</title>
+    <title>Portofolio - Arc One Studio</title>
     <link rel="stylesheet" href="src/output.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
     <link rel="icon" type="image" href="img/logo.png" />
   </head>
-  <body>
+  <body class="bg-white dark:bg-dark selection:bg-indigo/30">
     <!-- header start -->
     <header
-      class="bg-transparent absolute top-0 left-0 w-full flex items-center z-10"
+      class="bg-transparent absolute top-0 left-0 w-full flex items-center z-50 transition-all duration-300"
     >
       <div class="container">
         <div class="flex items-center justify-between relative">
           <div class="px-4">
             <a
               href="index.html#home"
-              class="font-bold text-lg text-indigo block py-6"
+              class="font-extrabold text-2xl text-indigo tracking-tight block py-6"
             >
               Arc One Studio</a
             >
@@ -39,60 +43,57 @@
             </button>
             <nav
               id="nav-menu"
-              class="hidden absolute py-5 bg-white shadow-lg rounded-lg max-w-[250px] w-full right-4 top-full lg:block lg:static lg:bg-transparent lg:max-w-full lg:shadow-none lg:rounded-none dark:bg-dark lg:dark:bg-transparent dark:shadow-slate-950"
+              class="hidden absolute py-5 bg-white/90 backdrop-blur-md shadow-xl rounded-2xl max-w-[250px] w-full right-4 top-full lg:block lg:static lg:bg-transparent lg:max-w-full lg:shadow-none lg:rounded-none dark:bg-dark/90 lg:dark:bg-transparent dark:shadow-slate-950"
             >
               <ul class="block lg:flex">
-                <!-- group = ketika a di klik, kita bisa ubah prilaku list nya -->
                 <li class="group">
                   <a
                     href="index.html#home"
-                    class="text-base text-dark py-2 mx-8 flex group-hover:text-indigo transition duration-500 dark:text-white"
+                    class="text-base font-semibold text-dark py-2 mx-8 flex group-hover:text-indigo transition duration-300 dark:text-white"
                     >Beranda</a
                   >
                 </li>
                 <li class="group">
                   <a
                     href="index.html#about"
-                    class="text-base text-dark py-2 mx-8 flex group-hover:text-indigo transition duration-500 dark:text-white"
+                    class="text-base font-semibold text-dark py-2 mx-8 flex group-hover:text-indigo transition duration-300 dark:text-white"
                     >Tentang Saya</a
                   >
                 </li>
                 <li class="group">
                   <a
                     href="index.html#portofolio"
-                    class="text-base text-dark py-2 mx-8 flex group-hover:text-indigo transition duration-500 dark:text-white"
+                    class="text-base font-semibold text-indigo py-2 mx-8 flex transition duration-300 dark:text-indigo"
                     >Portofolio</a
                   >
                 </li>
-                <!-- <li class="group">
-                  <a
-                    href="#clients"
-                    class="text-base text-dark py-2 mx-8 flex group-hover:text-indigo dark:text-white"
-                    >Client</a
-                  >
-                </li> -->
-
                 <li class="group">
                   <a
                     href="index.html#contact"
-                    class="text-base text-dark py-2 mx-8 flex group-hover:text-indigo transition duration-500 dark:text-white"
-                    >Contact</a
+                    class="text-base font-semibold text-dark py-2 mx-8 flex group-hover:text-indigo transition duration-300 dark:text-white"
+                    >Kontak</a
                   >
                 </li>
                 <li class="mt-3 lg:mt-0 flex items-center pl-8">
-                  <div class="flex">
-                    <span class="mr-2 text-sm text-slate-500">Light</span>
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter"
+                      >Light</span
+                    >
                     <input type="checkbox" class="hidden" id="dark-toggle" />
                     <label for="dark-toggle">
                       <div
-                        class="flex h-5 w-9 cursor-pointer items-center rounded-full bg-slate-500 p-1"
+                        class="flex h-5 w-10 cursor-pointer items-center rounded-full bg-slate-300 dark:bg-indigo p-1 transition-colors duration-300"
                       >
                         <div
-                          class="toggle-circle h-4 w-4 rounded-full bg-white transition duarition-300 ease-in-out"
+                          class="toggle-circle h-4 w-4 rounded-full bg-white transition duration-300 ease-in-out shadow-sm"
                         ></div>
                       </div>
                     </label>
-                    <span class="ml-2 text-sm text-slate-500">Dark</span>
+                    <span
+                      class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter"
+                      >Dark</span
+                    >
                   </div>
                 </li>
               </ul>
@@ -102,253 +103,344 @@
       </div>
     </header>
     <!-- header end -->
+
     <section
-      id="portofolio"
-      class="lg:pt-36 pt-32 pb-16 bg-indigo50 dark:bg-dark"
+      id="portofolio-hero"
+      class="pt-40 pb-20 bg-gradient-to-br from-indigo50 via-white to-white dark:from-dark dark:via-dark dark:to-indigo800/10"
     >
       <div class="container">
-        <div class="w-full px-5">
-          <div class="max-w-xl mx-auto text-center mb-16">
-            <h4
-              class="font-semibold text-lg text-indigo"
+        <div class="w-full px-4 text-center">
+          <h4
+            class="font-bold text-indigo uppercase tracking-[0.2em] mb-4"
+            data-aos="fade-down"
+          >
+            The Showcase
+          </h4>
+          <h1
+            class="font-black text-dark text-5xl lg:text-7xl mb-8 dark:text-white"
+            data-aos="fade-up"
+          >
+            Portfolio Eksklusif
+          </h1>
+          <div class="flex justify-center mb-12">
+            <a
+              href="index.html"
+              class="group flex items-center gap-3 font-bold text-indigo hover:text-indigo700 transition-all duration-300 bg-white dark:bg-dark px-6 py-3 rounded-full shadow-md hover:shadow-xl"
               data-aos="zoom-in"
-              data-aos-duration="500"
             >
-              Portofolio
-            </h4>
-            <h2
-              class="font-bold text-dark text-3xl mb-4 sm:text-4xl lg:text-5xl dark:text-white"
-              data-aos="zoom-in"
-              data-aos-duration="500"
-            >
-              Project Terbaru
-            </h2>
+              <svg
+                class="transform transition-transform group-hover:-translate-x-2"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              Halaman Utama
+            </a>
           </div>
         </div>
-        <div class="flex justify-start px-5">
-          <a
-            href="index.html"
-            class="font-semibold md:text-lg text-xs text-indigo400 md:mb-5 mb-2"
-          >
-            ← Kembali ke Halaman Utama</a
-          >
-        </div>
+      </div>
+    </section>
 
-        <div class="w-full flex flex-wrap justify-center">
-          <!-- Desain Ikon Fakultas FEBI UIN Mataram -->
-          <div class="mb-12 p-4 md:w-1/2">
-            <div
-              class="container bg-white dark:bg-slate-800 py-5 px-5 rounded-lg shadow-lg w-full"
-            >
+    <section id="project-list" class="pb-32 bg-white dark:bg-dark">
+      <div class="container">
+        <div class="w-full flex flex-col gap-24">
+          <!-- PROJECT 1: FEBI UIN MATARAM -->
+          <div
+            class="group bg-indigo50/30 dark:bg-slate-800/20 border border-indigo/10 rounded-[3rem] p-6 lg:p-12 shadow-sm hover:shadow-2xl hover:border-indigo/30 transition-all duration-500"
+            data-aos="fade-up"
+          >
+            <div class="w-full mb-10 border-l-8 border-indigo pl-6">
+              <span
+                class="text-xs font-black text-indigo uppercase tracking-widest mb-2 block"
+                >Institutional Design</span
+              >
               <h3
-                class="font-bold lg:text-2xl md:xl text-lg text-secondary mb-3 dark:text-white"
-                data-aos="zoom-in"
-                data-aos-duration="500"
+                class="font-black text-3xl lg:text-5xl text-dark dark:text-white"
               >
-                Desain Ikon Fakultas FEBI UIN Mataram
+                Ikon Fakultas FEBI UIN Mataram
               </h3>
-              <h2
-                class="font-medium lg:text-xl md:lg text-md text-secondary -dark mb-3 dark:text-white"
-                data-aos="zoom-in"
-                data-aos-duration="500"
-              >
-                Desain Sketchup
-              </h2>
-              <div
-                class="image-slider relative rounded-md shadow-md overflow-hidden"
-                data-images='[
-    "img/portofolio/uin-mataram/1.jpeg",
-    "img/portofolio/uin-mataram/2.jpeg",
-    "img/portofolio/uin-mataram/3.jpeg",
-    "img/portofolio/uin-mataram/4.jpeg",
-    "img/portofolio/uin-mataram/5.jpeg",
-    "img/portofolio/uin-mataram/6.jpeg"
-    
-  ]'
-              >
-                <img
-                  class="slider-img w-full lg:h-96 h-52 object-cover transition duration-300"
-                  src="img/portofolio/uin-mataram/1.jpeg"
-                  alt="portfolio"
-                />
+            </div>
 
-                <button class="slider-btn left">❮</button>
-                <button class="slider-btn right">❯</button>
+            <div class="flex flex-wrap lg:flex-nowrap gap-12">
+              <!-- Row Section: Sketchup -->
+              <div
+                class="w-full lg:w-1/2"
+                data-aos="fade-right"
+                data-aos-delay="100"
+              >
+                <div
+                  class="inline-flex items-center gap-3 mb-6 bg-white dark:bg-dark p-3 rounded-2xl shadow-sm"
+                >
+                  <div
+                    class="w-8 h-8 rounded-lg bg-indigo text-white flex items-center justify-center font-bold"
+                  >
+                    1
+                  </div>
+                  <h4
+                    class="font-bold text-lg text-secondary dark:text-white pr-4"
+                  >
+                    Konsep Desain Sketchup
+                  </h4>
+                </div>
+
+                <div
+                  class="image-slider relative rounded-3xl shadow-2xl overflow-hidden group/slider"
+                  data-images='["img/portofolio/uin-mataram/1.jpeg", "img/portofolio/uin-mataram/2.jpeg", "img/portofolio/uin-mataram/3.jpeg", "img/portofolio/uin-mataram/4.jpeg", "img/portofolio/uin-mataram/5.jpeg", "img/portofolio/uin-mataram/6.jpeg"]'
+                >
+                  <img
+                    class="slider-img w-full h-[400px] lg:h-[500px] object-cover transition duration-700"
+                    src="img/portofolio/uin-mataram/1.jpeg"
+                    alt="UIN Mataram Sketchup"
+                  />
+                  <button
+                    class="slider-btn left opacity-0 group-hover/slider:opacity-100"
+                  >
+                    ❮
+                  </button>
+                  <button
+                    class="slider-btn right opacity-0 group-hover/slider:opacity-100"
+                  >
+                    ❯
+                  </button>
+                </div>
               </div>
 
-              <h2
-                class="font-medium lg:text-xl md:lg text-md text-secondary -dark mt-3 mb-3 dark:text-white"
-                data-aos="zoom-in"
-                data-aos-duration="500"
-              >
-                Hasil di Lapangan
-              </h2>
+              <!-- Row Section: Lapangan -->
               <div
-                class="image-slider relative rounded-md shadow-md overflow-hidden"
-                data-images='[
-    "img/portofolio/uin-mataram/7.jpeg",
-    "img/portofolio/uin-mataram/8.jpeg",
-    "img/portofolio/uin-mataram/9.jpeg",
-    "img/portofolio/uin-mataram/10.jpeg",
-    "img/portofolio/uin-mataram/11.jpeg"
-  ]'
+                class="w-full lg:w-1/2"
+                data-aos="fade-left"
+                data-aos-delay="200"
               >
-                <img
-                  class="slider-img w-full lg:h-96 h-52 object-cover transition duration-300"
-                  src="img/portofolio/uin-mataram/7.jpeg"
-                  alt="portfolio"
-                />
+                <div
+                  class="inline-flex items-center gap-3 mb-6 bg-white dark:bg-dark p-3 rounded-2xl shadow-sm"
+                >
+                  <div
+                    class="w-8 h-8 rounded-lg bg-indigo700 text-white flex items-center justify-center font-bold"
+                  >
+                    2
+                  </div>
+                  <h4
+                    class="font-bold text-lg text-secondary dark:text-white pr-4"
+                  >
+                    Implementasi Lapangan
+                  </h4>
+                </div>
 
-                <button class="slider-btn left">❮</button>
-                <button class="slider-btn right">❯</button>
+                <div
+                  class="image-slider relative rounded-3xl shadow-2xl overflow-hidden group/slider"
+                  data-images='["img/portofolio/uin-mataram/7.jpeg", "img/portofolio/uin-mataram/8.jpeg", "img/portofolio/uin-mataram/9.jpeg", "img/portofolio/uin-mataram/10.jpeg", "img/portofolio/uin-mataram/11.jpeg"]'
+                >
+                  <img
+                    class="slider-img w-full h-[400px] lg:h-[500px] object-cover transition duration-700"
+                    src="img/portofolio/uin-mataram/7.jpeg"
+                    alt="UIN Mataram Lapangan"
+                  />
+                  <button
+                    class="slider-btn left opacity-0 group-hover/slider:opacity-100"
+                  >
+                    ❮
+                  </button>
+                  <button
+                    class="slider-btn right opacity-0 group-hover/slider:opacity-100"
+                  >
+                    ❯
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-          <!--  Desain Interior Dinas Pendidikan Ruang Unit Pelayanan Terpadu -->
-          <div class="mb-12 p-4 md:w-1/2">
-            <div
-              class="container bg-white dark:bg-slate-800 py-5 px-5 rounded-lg shadow-lg w-full"
-            >
-              <h3
-                class="font-bold lg:text-2xl md:xl text-lg text-secondary mb-3 dark:text-white"
-                data-aos="zoom-in"
-                data-aos-duration="500"
-              >
-                Desain Interior Dinas Pendidikan Ruang Unit Pelayanan Terpadu
-              </h3>
-              <h2
-                class="font-medium lg:text-xl md:lg text-md text-secondary -dark mb-3 dark:text-white"
-                data-aos="zoom-in"
-                data-aos-duration="500"
-              >
-                Desain Sketchup
-              </h2>
-              <div
-                class="image-slider relative rounded-md shadow-md overflow-hidden"
-                data-images='[
-    "img/portofolio/dinas-pendidikan/1.jpeg",
-    "img/portofolio/dinas-pendidikan/2.jpeg",
-    "img/portofolio/dinas-pendidikan/3.jpeg",
-    "img/portofolio/dinas-pendidikan/4.jpeg",
-    "img/portofolio/dinas-pendidikan/5.jpeg"
-    
-    
-  ]'
-              >
-                <img
-                  class="slider-img w-full lg:h-96 h-52 object-cover transition duration-300"
-                  src="img/portofolio/dinas-pendidikan/1.jpeg"
-                  alt="portfolio"
-                />
 
-                <button class="slider-btn left">❮</button>
-                <button class="slider-btn right">❯</button>
+          <!-- PROJECT 2: DINAS PENDIDIKAN -->
+          <div
+            class="group bg-indigo50/30 dark:bg-slate-800/20 border border-indigo/10 rounded-[3rem] p-6 lg:p-12 shadow-sm hover:shadow-2xl hover:border-indigo/30 transition-all duration-500"
+            data-aos="fade-up"
+          >
+            <div class="w-full mb-10 border-l-8 border-indigo700 pl-6">
+              <span
+                class="text-xs font-black text-indigo uppercase tracking-widest mb-2 block"
+                >Interior Excellence</span
+              >
+              <h3
+                class="font-black text-3xl lg:text-5xl text-dark dark:text-white"
+              >
+                Dinas Pendidikan (UPT Mataram)
+              </h3>
+            </div>
+
+            <div class="flex flex-wrap lg:flex-nowrap gap-12">
+              <div class="w-full lg:w-1/2" data-aos="fade-right">
+                <h4
+                  class="font-bold text-lg mb-6 flex items-center gap-2 dark:text-indigo100"
+                >
+                  <span class="w-2 h-2 bg-indigo rounded-full"></span> Desain
+                  Interior Sketchup
+                </h4>
+                <div
+                  class="image-slider relative rounded-3xl shadow-xl overflow-hidden group/slider"
+                  data-images='["img/portofolio/dinas-pendidikan/1.jpeg", "img/portofolio/dinas-pendidikan/2.jpeg", "img/portofolio/dinas-pendidikan/3.jpeg", "img/portofolio/dinas-pendidikan/4.jpeg", "img/portofolio/dinas-pendidikan/5.jpeg"]'
+                >
+                  <img
+                    class="slider-img w-full h-[400px] lg:h-[500px] object-cover transition duration-700"
+                    src="img/portofolio/dinas-pendidikan/1.jpeg"
+                    alt="Dinas Pendidikan Sketchup"
+                  />
+                  <button
+                    class="slider-btn left opacity-0 group-hover/slider:opacity-100"
+                  >
+                    ❮
+                  </button>
+                  <button
+                    class="slider-btn right opacity-0 group-hover/slider:opacity-100"
+                  >
+                    ❯
+                  </button>
+                </div>
               </div>
 
-              <h2
-                class="font-medium lg:text-xl md:lg text-md text-secondary -dark mt-3 mb-3 dark:text-white"
-                data-aos="zoom-in"
-                data-aos-duration="500"
-              >
-                Hasil di Lapangan
-              </h2>
-              <div
-                class="image-slider relative rounded-md shadow-md overflow-hidden"
-                data-images='[
-    "img/portofolio/dinas-pendidikan/6.jpeg",
-    "img/portofolio/dinas-pendidikan/6.jpeg",
-    "img/portofolio/dinas-pendidikan/6.jpeg",
-    "img/portofolio/dinas-pendidikan/6.jpeg",
-    "img/portofolio/dinas-pendidikan/6.jpeg"
-  ]'
-              >
-                <img
-                  class="slider-img w-full lg:h-96 h-52 object-cover transition duration-300"
-                  src="img/portofolio/dinas-pendidikan/6.jpeg"
-                  alt="portfolio"
-                />
-
-                <button class="slider-btn left">❮</button>
-                <button class="slider-btn right">❯</button>
+              <div class="w-full lg:w-1/2" data-aos="fade-left">
+                <h4
+                  class="font-bold text-lg mb-6 flex items-center gap-2 dark:text-indigo100"
+                >
+                  <span class="w-2 h-2 bg-indigo rounded-full"></span> Foto
+                  Lapangan
+                </h4>
+                <div
+                  class="image-slider relative rounded-3xl shadow-xl overflow-hidden group/slider shadow-indigo/10"
+                  data-images='["img/portofolio/dinas-pendidikan/6.jpeg"]'
+                >
+                  <img
+                    class="slider-img w-full h-[400px] lg:h-[500px] object-cover transition duration-700"
+                    src="img/portofolio/dinas-pendidikan/6.jpeg"
+                    alt="Dinas Pendidikan Lapangan"
+                  />
+                  <button
+                    class="slider-btn left opacity-0 group-hover/slider:opacity-100"
+                  >
+                    ❮
+                  </button>
+                  <button
+                    class="slider-btn right opacity-0 group-hover/slider:opacity-100"
+                  >
+                    ❯
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-          <!-- Desain PLUT -->
-          <div class="mb-12 p-4 md:w-1/2">
-            <div
-              class="container bg-white dark:bg-slate-800 py-5 px-5 rounded-lg shadow-lg w-full"
-            >
-              <h3
-                class="font-bold lg:text-2xl md:xl text-lg text-secondary mb-3 dark:text-white"
-                data-aos="zoom-in"
-                data-aos-duration="500"
-              >
-                Desain PLUT
-              </h3>
-              <h2
-                class="font-medium lg:text-xl md:lg text-md text-secondary -dark mb-3 dark:text-white"
-                data-aos="zoom-in"
-                data-aos-duration="500"
-              >
-                Desain Sketchup
-              </h2>
-              <div
-                class="image-slider relative rounded-md shadow-md overflow-hidden"
-                data-images='[
-    "img/portofolio/PLUT/1.jpeg"
-   
-    
-    
-  ]'
-              >
-                <img
-                  class="slider-img w-full lg:h-96 h-52 object-cover transition duration-300"
-                  src="img/portofolio/PLUT/1.jpeg"
-                  alt="portfolio"
-                />
 
-                <button class="slider-btn left">❮</button>
-                <button class="slider-btn right">❯</button>
+          <!-- PROJECT 3: PLUT -->
+          <div
+            class="group bg-indigo50/30 dark:bg-slate-800/20 border border-indigo/10 rounded-[3rem] p-6 lg:p-12 shadow-sm hover:shadow-2xl transition-all duration-500"
+            data-aos="fade-up"
+          >
+            <div class="w-full mb-10 border-l-8 border-indigo pl-6">
+              <span
+                class="text-xs font-black text-indigo uppercase tracking-widest mb-2 block"
+                >Structural & Architectural</span
+              >
+              <h3
+                class="font-black text-3xl lg:text-5xl text-dark dark:text-white leading-tight"
+              >
+                Pengembangan Desain Gedung PLUT
+              </h3>
+            </div>
+
+            <div class="flex flex-wrap lg:flex-nowrap gap-12">
+              <div class="w-full lg:w-1/2">
+                <h4
+                  class="font-bold text-lg mb-6 flex items-center gap-2 dark:text-white"
+                >
+                  Rendering / Sketchup
+                </h4>
+                <div
+                  class="image-slider relative rounded-3xl shadow-xl overflow-hidden group/slider"
+                  data-images='["img/portofolio/PLUT/1.jpeg"]'
+                >
+                  <img
+                    class="slider-img w-full h-[400px] lg:h-[500px] object-cover"
+                    src="img/portofolio/PLUT/1.jpeg"
+                    alt="PLUT Rendering"
+                  />
+                  <button
+                    class="slider-btn left opacity-0 group-hover/slider:opacity-100"
+                  >
+                    ❮
+                  </button>
+                  <button
+                    class="slider-btn right opacity-0 group-hover/slider:opacity-100"
+                  >
+                    ❯
+                  </button>
+                </div>
               </div>
 
-              <h2
-                class="font-medium lg:text-xl md:lg text-md text-secondary -dark mt-3 mb-3 dark:text-white"
-                data-aos="zoom-in"
-                data-aos-duration="500"
-              >
-                Hasil di Lapangan
-              </h2>
-              <div
-                class="image-slider relative rounded-md shadow-md overflow-hidden"
-                data-images='[
-    "img/portofolio/PLUT/2.jpeg",
-    "img/portofolio/PLUT/3.jpeg",
-    "img/portofolio/PLUT/4.jpeg"
-    
-    
-  ]'
-              >
-                <img
-                  class="slider-img w-full lg:h-96 h-52 object-cover transition duration-300"
-                  src="img/portofolio/PLUT/2.jpeg"
-                  alt="portfolio"
-                />
-
-                <button class="slider-btn left">❮</button>
-                <button class="slider-btn right">❯</button>
+              <div class="w-full lg:w-1/2">
+                <h4
+                  class="font-bold text-lg mb-6 flex items-center gap-2 dark:text-white"
+                >
+                  Status Lapangan
+                </h4>
+                <div
+                  class="image-slider relative rounded-3xl shadow-xl overflow-hidden group/slider"
+                  data-images='["img/portofolio/PLUT/2.jpeg", "img/portofolio/PLUT/3.jpeg", "img/portofolio/PLUT/4.jpeg"]'
+                >
+                  <img
+                    class="slider-img w-full h-[400px] lg:h-[500px] object-cover"
+                    src="img/portofolio/PLUT/2.jpeg"
+                    alt="PLUT Lapangan"
+                  />
+                  <button
+                    class="slider-btn left opacity-0 group-hover/slider:opacity-100"
+                  >
+                    ❮
+                  </button>
+                  <button
+                    class="slider-btn right opacity-0 group-hover/slider:opacity-100"
+                  >
+                    ❯
+                  </button>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- back to top -->
     <a
-      href="#home"
-      class="hidden h-12 w-12 rounded-full fixed z-[9999] bottom-4 right-4 p-4 bg-indigo justify-center items-center hover:animate-pulse"
+      href="#portofolio-hero"
+      class="hidden h-14 w-14 rounded-full fixed z-50 bottom-8 right-8 p-4 bg-indigo justify-center items-center hover:scale-110 active:scale-95 transition-all shadow-xl"
       id="to-top"
     >
-      <span class="block h-4 w-4 border-t-2 border-l-2 rotate-45 mt-2"></span
+      <span
+        class="block h-4 w-4 border-t-4 border-l-4 border-white rotate-45 mt-2"
+      ></span
     ></a>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 1000,
+        once: true,
+      });
+    </script>
     <script src="src/script.js"></script>
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6281775731721" target="_blank" class="whatsapp-float whatsapp-pulse group">
+      <span class="whatsapp-float-label">Konsultasi Gratis</span>
+      <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+    </a>
   </body>
 </html>
+

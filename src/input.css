@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 body {
-  font-family: "inter", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 .navbar-fixed {
@@ -94,7 +94,15 @@ ul {
 }
 .example-2 .icon-content a[data-social="instagram"] .filled,
 .example-2 .icon-content a[data-social="instagram"] ~ .tooltip {
-  background: linear-gradient(45deg, #405de6, #5b51db, #b33ab4, #c135b4, #e1306c, #fd1f1f);
+  background: linear-gradient(
+    45deg,
+    #405de6,
+    #5b51db,
+    #b33ab4,
+    #c135b4,
+    #e1306c,
+    #fd1f1f
+  );
 }
 .example-2 .icon-content a[data-social="youtube"] .filled,
 .example-2 .icon-content a[data-social="youtube"] ~ .tooltip {
@@ -123,7 +131,7 @@ ul {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(0,0,0,0.6);
+  background: rgba(0, 0, 0, 0.6);
   color: white;
   border: none;
   width: 34px;
@@ -142,7 +150,7 @@ ul {
 }
 
 .slider-btn:hover {
-  background: rgba(0,0,0,0.85);
+  background: rgba(0, 0, 0, 0.85);
 }
 
 .comic-button {
@@ -176,13 +184,129 @@ ul {
   color: white;
 }
 
-.dark .comic-button{
+.dark .comic-button {
   border: 2px solid #fff;
   box-shadow: 5px 5px 0px #fff;
-
 }
 
-.dark .comic-button:hover{
+.dark .comic-button:hover {
   border: 2px solid #6366f1;
   box-shadow: 5px 5px 0px #6366f1;
 }
+
+@keyframes blob {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  33% {
+    transform: translate(-45%, -55%) scale(1.1);
+  }
+  66% {
+    transform: translate(-55%, -45%) scale(0.9);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+.animate-blob {
+  animation: blob 7s infinite;
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.dark .glass {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 20;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.slider-btn:hover {
+  background: #6366f1;
+  border-color: #6366f1;
+  transform: translateY(-50%) scale(1.1);
+}
+.slider-btn.left {
+  left: 15px;
+}
+.slider-btn.right {
+  right: 15px;
+}
+
+.image-slider::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.4), transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.image-slider:hover::after {
+  opacity: 1;
+}
+
+/* WhatsApp Floating Button Styles */
+@keyframes whatsapp-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+.whatsapp-pulse {
+  animation: whatsapp-pulse 2s infinite;
+}
+
+.whatsapp-float {
+  @apply fixed bottom-24 right-6 z-[9999] flex items-center justify-center w-14 h-14 bg-[#25D366] text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+.whatsapp-float-label {
+  @apply absolute right-full mr-4 px-4 py-2 bg-white dark:bg-slate-800 text-dark dark:text-white text-sm font-bold rounded-xl shadow-xl opacity-0 invisible translate-x-4 transition-all duration-300 whitespace-nowrap border border-indigo/10 pointer-events-none;
+}
+
+.whatsapp-float:hover .whatsapp-float-label {
+  @apply opacity-100 visible translate-x-0;
+}
+
